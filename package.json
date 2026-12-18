@@ -1,0 +1,29 @@
+{
+  "name": "odoo20-csv-autocomplete",
+  "displayName": "Odoo 20 CSV Autocomplete",
+  "description": "Interactive CSV editor and context-aware autocomplete for Odoo 20 access rules.",
+  "version": "0.1.0",
+  "publisher": "gyom",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Gyom03/odoo20-csv-autocomplete"
+  },
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages"],
+  "activationEvents": ["onLanguage:csv", "onCustomEditor:odooCsv.accessCsvEditor"],
+  "main": "./src/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "odooCsv.accessCsvEditor",
+        "displayName": "Odoo Access CSV Table",
+        "selector": [
+          { "filenamePattern": "**/ir.access.csv" },
+          { "filenamePattern": "**/ir.model.access.csv" },
+          { "filenamePattern": "*.csv" }
+        ],
+        "priority": "default"
+      }
+    ]
+  }
+}
